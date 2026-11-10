@@ -1,4 +1,4 @@
-package delivery;
+package com.delivery.delivery_ai;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -7,6 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class DeliveryAiApplication {
 
 	public static void main(String[] args) {
+
 		SpringApplication.run(DeliveryAiApplication.class, args);
 	}
 

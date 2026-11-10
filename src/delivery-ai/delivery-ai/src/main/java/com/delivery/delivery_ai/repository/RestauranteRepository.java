@@ -1,4 +1,9 @@
 package com.delivery.delivery_ai.repository;
 
-public class RestauranteRepository {
+import com.delivery.delivery_ai.model.Restaurante;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface RestauranteRepository extends JpaRepository<Restaurante, Long> {
 }

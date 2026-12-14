@@ -1,6 +1,8 @@
 package com.delivery.delivery_ai.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -10,14 +12,22 @@ public class MensagemChat {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
+    @NotNull(message = "Cliente é obrigatório")
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "cliente_id", nullable = false)
     private Cliente cliente;
 
+    @NotBlank(message = "Remetente é obrigatório")
+    @Pattern(regexp = "^(CLIENTE|SISTEMA|IA)$", message = "Remetente deve ser: CLIENTE, SISTEMA ou IA")
+    @Column(nullable = false, length = 10)
     private String remetente;
 
-    @Column(columnDefinition = "TEXT")
+    @NotBlank(message = "Conteúdo é obrigatório")
+    @Size(max = 5000, message = "Conteúdo deve ter no máximo 5000 caracteres")
+    @Column(columnDefinition = "TEXT", nullable = false)
     private String conteudo;
 
+    @Column(name = "data_hora", nullable = false, updatable = false)
     private LocalDateTime dataHora = LocalDateTime.now();
 
     // Getters e Setters

@@ -1,6 +1,7 @@
 package com.delivery.delivery_ai.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 @Entity
 @Table(name = "restaurantes")
@@ -9,7 +10,14 @@ public class Restaurante {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Nome é obrigatório")
+    @Size(min = 2, max = 100, message = "Nome deve ter entre 2 e 100 caracteres")
+    @Column(nullable = false, length = 100)
     private String nome;
+
+    @NotBlank(message = "Categoria é obrigatória")
+    @Size(min = 2, max = 50, message = "Categoria deve ter entre 2 e 50 caracteres")
+    @Column(nullable = false, length = 50)
     private String categoria;
 
     // Getters e Setters
